@@ -5,7 +5,7 @@ disk, load, and uptime — with an Apple-style "liquid glass" UI.
 
 But the dashboard isn't really the point. The fun part was the **journey**: taking a
 project running on a Raspberry Pi sitting in my room and making it reachable at a real
-URL — **https://pi.sv7.space** — with HTTPS, from anywhere in the world, without
+URL — **https://pi.sv7.online** — with HTTPS, from anywhere in the world, without
 opening a single port on my router.
 
 Here's the whole path, start to finish. 👇
@@ -28,7 +28,7 @@ No cloud server. No paying for hosting. The Pi *is* the server.
 | **Next.js** | The web app (dashboard + a tiny API) |
 | **Node's `/proc` + `statfs`** | Reads live system stats — no libraries needed |
 | **Cloudflare Tunnel** | The magic that puts it on the internet |
-| **Namecheap domain** | `sv7.space`, pointed at Cloudflare for DNS |
+| **Namecheap domain** | `sv7.online`, pointed at Cloudflare for DNS |
 
 ---
 
@@ -76,7 +76,7 @@ the Pi makes an **outbound** connection to Cloudflare and holds it open. Visitor
 Cloudflare; Cloudflare passes the request down that tunnel to the Pi.
 
 ```
-Visitor → https://pi.sv7.space → Cloudflare → 🔒 tunnel → Raspberry Pi (localhost:3000)
+Visitor → https://pi.sv7.online → Cloudflare → 🔒 tunnel → Raspberry Pi (localhost:3000)
 ```
 
 No open ports. No exposed home IP. Free HTTPS. 🎉
@@ -89,25 +89,25 @@ cloudflared tunnel --url http://localhost:3000
 
 ## Step 4 — Use my own domain
 
-The throwaway URL changes every restart, so I wired up my real domain, `sv7.space`
+The throwaway URL changes every restart, so I wired up my real domain, `sv7.online`
 (registered at Namecheap).
 
 The one thing the docs gloss over: **you don't need to buy a domain from Cloudflare.**
 You keep it at Namecheap and just point its *nameservers* at Cloudflare so Cloudflare
 manages the DNS (free).
 
-1. Added `sv7.space` to Cloudflare (Free plan)
+1. Added `sv7.online` to Cloudflare (Free plan)
 2. Changed the nameservers at Namecheap to the two Cloudflare gave me
 3. Created a permanent named tunnel and linked a subdomain:
 
 ```bash
 cloudflared tunnel login
 cloudflared tunnel create pi-monitor
-cloudflared tunnel route dns pi-monitor pi.sv7.space
+cloudflared tunnel route dns pi-monitor pi.sv7.online
 cloudflared tunnel run pi-monitor
 ```
 
-And that was it — **https://pi.sv7.space** now serves my Raspberry Pi, live, over HTTPS,
+And that was it — **https://pi.sv7.online** now serves my Raspberry Pi, live, over HTTPS,
 from anywhere. 🌍
 
 ---
